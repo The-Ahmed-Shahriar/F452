@@ -1,0 +1,10 @@
+// link the exposed kernel headers for userspace usage
+// #include "containers/buffer.h"
+#include "containers/buffer.h"
+#include "containers/minheap.h"
+#include "system/devices/mcp2515.h"
+#include "system/devices/timer.h"
+#include "system/devices/uart.h"
+#include "system/util.h"
+#include "assert.h"
+#include "config.h"

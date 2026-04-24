@@ -1,0 +1,22 @@
+{
+    "configurations": [
+        {
+            "name": "Linux",
+            "includePath": [
+				"${workspaceFolder}/kernel",
+                // "${workspaceFolder}/include",
+                "${workspaceFolder}/user/lib",
+                "${workspaceFolder}/user/src"
+            ],
+            "defines": [],
+			"compilerPath": "/u/cs452/public/xdev/bin/aarch64-none-elf-g++",
+			"compilerArgs": [
+				"-Wall", "-Wextra", "-Wpedantic", "-Wno-unused-const-variable",
+				"-Wno-vla", "-fno-threadsafe-statics",
+				"-g", "-pipe", "-static -march=armv8-a", "-mcpu=cortex-a72",
+				"-D__TRAIN=13", "-D__SPEED=10", "-D__TRACK='d'"
+			]
+        }
+    ],
+    "version": 4
+}

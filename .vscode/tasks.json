@@ -1,0 +1,44 @@
+// TODO: setup
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Build kernel",
+      "type": "shell",
+      "command": "make",
+      "args": ["kernel"],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$gcc"],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      }
+    },
+    {
+      "label": "Build user",
+      "type": "shell",
+      "command": "make",
+      "args": ["user"],
+      "group": "build",
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "Clean",
+      "type": "shell",
+      "command": "make",
+      "args": ["clean"]
+    },
+    {
+      "label": "Run QEMU",
+      "type": "shell",
+      "command": "make",
+      "args": ["run"],
+      "dependsOn": "Build kernel",
+      "presentation": {
+        "focus": true
+      }
+    }
+  ]
+}

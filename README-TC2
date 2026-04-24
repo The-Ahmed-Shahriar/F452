@@ -1,0 +1,53 @@
+# =========  CS 452 K4  =========
+
+**Authors**: Ahmed Shahriar  
+**WATiAM**: a5shahri  
+**ID**: 20931102  
+**Date**: Feb 26, 2026  
+
+=======================================================
+
+
+## Compilation Instructions
+```
+> git clone ist-git@git.uwaterloo.ca:cs-452-w26-ahmed/k4.git
+> cd k4
+> git checkout <see pdf for commit hash>
+> make [...]
+```
+
+### Main Make commands
+```
+> make clean				// ==> deletes all files in `build` and `bin` directories
+> make						// ==> builds the main application
+> make all					//     file `bin/k4.img`
+> make k4					//     (make === make all === make k4)
+```
+### Other Make commands
+These make targets are all for my own testing purposes, to ensure compatiblity of new developed code with the legacy.
+```
+> make k1					// (k1) simple task creation
+> make k2					// (k2) rps -> rock-paper-scissor application
+> make k3 					// (k3) timer ordering application
+> make perf_srr 			// (k2) send/receive/reply (srr) performance test
+> make test_can				// (k4, test) CAN notifier hardware correctness
+> make test_canme			// (k4, test) CAN server mutual exclusion
+> make test_cs				// (k3, test) clock server functionality
+> make test_ios 			// (k4, test) IO server functionality
+> make test_ns				// (k2, test) name server functionality
+> make test_rtloop			// (k3, test) clock server notifier's real-time loop correctness
+> make test_srr				// (k2, test) send/receive/reply correctness
+> make test_timer			// (k3, test) clock server pseudo syscall test
+> make test_uart			// (k4, test) UART notifier hardware correctness
+```
+
+No extra copy of the image is provided, unlike my previous submissions. Running `make` will compile any expected images
+into the `bin` directory under the name of the test you compiled with.
+
+### NOTE
+
+Do not try `k2` and `perf_srr` targets - they have not been updated to contemporary code syntax.
+When running `perf_srr`, please run with a clean to start with between each compilation. I.e., run as follows:
+```
+> make clean perf_srr OPT=<on|of> CACHE=<nocache|dcache|icache|bcache>
+```
